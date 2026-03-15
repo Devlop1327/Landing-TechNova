@@ -261,7 +261,7 @@ wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
 
 ## Contribución
 
-Este proyecto fue desarrollado como parte del curso de Proyecto Integrador I. Para contribuir:
+Este proyecto fue desarrollado como parte Para contribuir:
 
 1. Fork el proyecto
 2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
@@ -274,5 +274,4 @@ Este proyecto fue desarrollado como parte del curso de Proyecto Integrador I. Pa
 Este proyecto es de código abierto y está disponible bajo la Licencia MIT.
 
 ## Autor
-
-Proyecto desarrollado como parte del curso de Proyecto Integrador I - Universidad Tecnológica
+Devlop1327   
