@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - E-commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#0ea5e9',
+                        dark: '#0f172a'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="toast-message">Producto agregado al carrito</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold gradient-text">TechNova</h1>
+                </div>
+
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" onclick="navigateTo('home')" class="text-gray-600 hover:text-primary transition">Inicio</a>
+                    <a href="#" onclick="navigateTo('products')" class="text-gray-600 hover:text-primary transition">Productos</a>
+                    <a href="#" onclick="navigateTo('about')" class="text-gray-600 hover:text-primary transition">Nosotros</a>
+                    <a href="#" onclick="navigateTo('contact')" class="text-gray-600 hover:text-primary transition">Contacto</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button onclick="navigateTo('wishlist')" class="relative p-2 text-gray-600 hover:text-primary transition">
+                        <i class="fas fa-heart text-xl"></i>
+                        <span id="wishlist-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="navigateTo('cart')" class="relative p-2 text-gray-600 hover:text-primary transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="openModal('login-modal')" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                        Iniciar Sesión
+                    </button>
+                    <button class="md:hidden p-2 text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden bg-white">
+            <div class="container mx-auto px-4 py-16 md:py-24">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <h2 class="text-4xl md:text-6xl font-bold leading-tight">
+                            Tecnología que <span class="gradient-text">transforma</span> tu vida
+                        </h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Descubre la última innovación en dispositivos electrónicos.
+                            Calidad premium, diseño vanguardista y rendimiento excepcional
+                            para potenciar tu productividad y entretenimiento.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigateTo('products')" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold">
+                                Ver Productos
+                            </button>
+                            <button onclick="navigateTo('about')" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg font-semibold hover:border-primary hover:text-primary transition">
+                                Saber Más
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-8 pt-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">50K+</div>
+                                <div class="text-sm text-gray-500">Clientes Satisfechos</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">99%</div>
+                                <div class="text-sm text-gray-500">Calificación</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">24/7</div>
+                                <div class="text-sm text-gray-500">Soporte</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://image.qwenlm.ai/public_source/419fa3a8-2e0e-4c90-ac69-982a40fbcab3/17b4ea1f6-48f0-498b-a9d6-4482871009d7.png"
+                             alt="Setup tecnológico moderno"
+                             class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-gray-800">Garantía Extendida</div>
+                                    <div class="text-sm text-gray-500">2 años de cobertura</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Por qué elegir TechNova?</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Nos comprometemos a ofrecerte la mejor experiencia en tecnología con servicios que marcan la diferencia.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-truck text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Envío Rápido</h3>
+                        <p class="text-gray-600">Entrega en 24-48 horas en todo el país con seguimiento en tiempo real.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-headset text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Soporte Técnico</h3>
+                        <p class="text-gray-600">Equipo de expertos disponible 24/7 para resolver cualquier duda o problema.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-undo text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Devolución Fácil</h3>
+                        <p class="text-gray-600">30 días de garantía de satisfacción. Si no te gusta, lo devolvemos sin preguntas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Productos Destacados</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Explora nuestra selección de tecnología de punta diseñada para mejorar tu estilo de vida.
+                    </p>
+                </div>
+
+                <div id="featured-products" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="navigateTo('products')" class="border-2 border-primary text-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition">
+                        Ver Todos los Productos
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="filter-sidebar bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-6">Filtros</h3>
+
+                        <!-- Category Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Categoría</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter" value="auriculares" class="mr-2">
+                                    <span class="text-sm">Auriculares</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter" value="smartwatches" class="mr-2">
+                                    <span class="text-sm">Smartwatches</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter" value="laptops" class="mr-2">
+                                    <span class="text-sm">Laptops</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter" value="accesorios" class="mr-2">
+                                    <span class="text-sm">Accesorios</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Precio</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="price" class="price-filter" value="0-300" class="mr-2">
+                                    <span class="text-sm">$0 - $300</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="price" class="price-filter" value="300-600" class="mr-2">
+                                    <span class="text-sm">$300 - $600</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="price" class="price-filter" value="600-1000" class="mr-2">
+                                    <span class="text-sm">$600 - $1000</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="price" class="price-filter" value="1000+" class="mr-2">
+                                    <span class="text-sm">$1000+</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Rating Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Calificación</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rating-filter" value="4" class="mr-2">
+                                    <span class="text-sm">4+ estrellas</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rating-filter" value="3" class="mr-2">
+                                    <span class="text-sm">3+ estrellas</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button onclick="clearFilters()" class="w-full bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition">
+                            Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold">Todos los Productos</h2>
+                        <div class="flex items-center space-x-4">
+                            <select id="sort-select" onchange="sortProducts()" class="border border-gray-300 rounded-lg px-4 py-2">
+                                <option value="name">Ordenar por Nombre</option>
+                                <option value="price-low">Precio: Menor a Mayor</option>
+                                <option value="price-high">Precio: Mayor a Menor</option>
+                                <option value="rating">Mejor Calificación</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Page -->
+    <div id="product-detail-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <div id="product-detail-content">
+                <!-- Product detail will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold mb-8">Carrito de Compras</h2>
+
+            <div id="cart-content">
+                <!-- Cart content will be loaded here -->
+            </div>
+
+            <div id="cart-total" class="mt-8 bg-white p-6 rounded-xl shadow-sm">
+                <!-- Cart total will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Page -->
+    <div id="wishlist-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold mb-8">Lista de Deseos</h2>
+
+            <div id="wishlist-content" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Wishlist content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">Sobre TechNova</h2>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Nuestra Historia</h3>
+                        <p class="text-gray-600 mb-4">
+                            Fundada en 2020, TechNova nació de la pasión por la tecnología y el deseo de hacer que los mejores dispositivos electrónicos sean accesibles para todos.
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            Comenzamos como una pequeña tienda en línea y rápidamente nos convertimos en uno de los principales distribuidores de tecnología en América Latina.
+                        </p>
+                        <p class="text-gray-600">
+                            Nuestro compromiso es ofrecer productos de calidad premium con un servicio al cliente excepcional y precios competitivos.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://image.qwenlm.ai/public_source/419fa3a8-2e0e-4c90-ac69-982a40fbcab3/17b4ea1f6-48f0-498b-a9d6-4482871009d7.png" alt="Equipo TechNova" class="rounded-xl shadow-lg">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Equipo Experto</h4>
+                        <p class="text-gray-600">Más de 50 profesionales especializados en tecnología</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-globe text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Presencia Global</h4>
+                        <p class="text-gray-600">Entregamos en más de 20 países de América Latina</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-award text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Premios Ganados</h4>
+                        <p class="text-gray-600">Reconocidos por calidad y servicio al cliente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">Contáctanos</h2>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Información de Contacto</h3>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Dirección</h4>
+                                    <p class="text-gray-600">Av. Tecnológica 123, Ciudad Innovación, País</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Teléfono</h4>
+                                    <p class="text-gray-600">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Email</h4>
+                                    <p class="text-gray-600">info@technova.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Horarios</h4>
+                                    <p class="text-gray-600">Lun - Vie: 9:00 - 18:00<br>Sáb: 10:00 - 16:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Envíanos un Mensaje</h3>
+
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                                    <input type="text" id="contact-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="contact-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Asunto</label>
+                                <input type="text" id="contact-subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                                <textarea id="contact-message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout-page" class="page">
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-8">Finalizar Compra</h2>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Order Summary -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-6">Resumen del Pedido</h3>
+                        <div id="checkout-summary" class="bg-gray-50 p-6 rounded-xl">
+                            <!-- Order summary will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Payment Form -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-6">Información de Pago</h3>
+
+                        <form id="checkout-form" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
+                                <input type="text" id="checkout-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" id="checkout-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Dirección</label>
+                                <textarea id="checkout-address" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required></textarea>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Ciudad</label>
+                                    <input type="text" id="checkout-city" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Código Postal</label>
+                                    <input type="text" id="checkout-zip" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Método de Pago</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="payment" value="card" checked class="mr-2">
+                                        <span>Tarjeta de Crédito/Débito</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="payment" value="paypal" class="mr-2">
+                                        <span>PayPal</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="card-details" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Número de Tarjeta</label>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Fecha de Expiración</label>
+                                        <input type="text" id="card-expiry" placeholder="MM/YY" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                                        <input type="text" id="card-cvv" placeholder="123" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-semibold text-lg">
+                                Completar Pedido
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Iniciar Sesión</h3>
+                <button onclick="closeModal('login-modal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="login-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+                    <input type="password" id="login-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2">
+                        <span class="text-sm">Recordarme</span>
+                    </label>
+                    <a href="#" class="text-primary text-sm hover:underline">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">¿No tienes cuenta? <a href="#" onclick="switchToRegister()" class="text-primary hover:underline">Regístrate</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Crear Cuenta</h3>
+                <button onclick="closeModal('register-modal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form id="register-form" class="space-y-4">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                        <input type="text" id="register-firstname" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Apellido</label>
+                        <input type="text" id="register-lastname" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="register-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+                    <input type="password" id="register-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Confirmar Contraseña</label>
+                    <input type="password" id="register-confirm-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="register-terms" class="mr-2" required>
+                    <label for="register-terms" class="text-sm text-gray-600">
+                        Acepto los <a href="#" class="text-primary hover:underline">Términos y Condiciones</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                    Crear Cuenta
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">¿Ya tienes cuenta? <a href="#" onclick="switchToLogin()" class="text-primary hover:underline">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Escribir Reseña</h3>
+                <button onclick="closeModal('review-modal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form id="review-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Calificación</label>
+                    <div class="flex space-x-1">
+                        <input type="radio" name="rating" value="5" id="star5" class="hidden">
+                        <label for="star5" class="cursor-pointer text-2xl text-gray-300 hover:text-yellow-400"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" value="4" id="star4" class="hidden">
+                        <label for="star4" class="cursor-pointer text-2xl text-gray-300 hover:text-yellow-400"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" value="3" id="star3" class="hidden">
+                        <label for="star3" class="cursor-pointer text-2xl text-gray-300 hover:text-yellow-400"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" value="2" id="star2" class="hidden">
+                        <label for="star2" class="cursor-pointer text-2xl text-gray-300 hover:text-yellow-400"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" value="1" id="star1" class="hidden">
+                        <label for="star1" class="cursor-pointer text-2xl text-gray-300 hover:text-yellow-400"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Título de la Reseña</label>
+                    <input type="text" id="review-title" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Comentario</label>
+                    <textarea id="review-comment" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required></textarea>
+                </div>
+
+                <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                    Enviar Reseña
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bolt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">TechNova</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Tu destino para la tecnología más avanzada. Calidad, innovación y servicio excepcional.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Productos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="navigateTo('products')" class="text-gray-400 hover:text-white transition">Auriculares</a></li>
+                        <li><a href="#" onclick="navigateTo('products')" class="text-gray-400 hover:text-white transition">Smartwatches</a></li>
+                        <li><a href="#" onclick="navigateTo('products')" class="text-gray-400 hover:text-white transition">Laptops</a></li>
+                        <li><a href="#" onclick="navigateTo('products')" class="text-gray-400 hover:text-white transition">Accesorios</a></li>
+                        <li><a href="#" onclick="navigateTo('products')" class="text-gray-400 hover:text-white transition">Ofertas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Empresa</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="navigateTo('about')" class="text-gray-400 hover:text-white transition">Sobre Nosotros</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Carreras</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Prensa</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Inversionistas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Soporte</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Centro de Ayuda</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Términos de Servicio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Política de Privacidad</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Garantía</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="text-gray-400 hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                        © 2024 TechNova. Todos los derechos reservados.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Términos</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Privacidad</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
